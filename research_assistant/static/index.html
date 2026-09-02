@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier — Business Research Assistant</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230A0F1A%22/><path d=%22M9 22V10h5.2c3.6 0 5.8 2.1 5.8 6s-2.2 6-5.8 6H9Zm3-2.4h2c2.1 0 3-1.3 3-3.6s-.9-3.6-3-3.6h-2v7.2Z%22 fill=%22%23CBA36A%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ───────────────────────── Sidebar ───────────────────────── -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brand__mark" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="7" fill="#131C2E"/>
+        <path d="M9 22V10h5.2c3.6 0 5.8 2.1 5.8 6s-2.2 6-5.8 6H9Zm3-2.4h2c2.1 0 3-1.3 3-3.6s-.9-3.6-3-3.6h-2v7.2Z" fill="#CBA36A"/>
+      </svg>
+      <div class="brand__text">
+        <span class="brand__name">Dossier</span>
+        <span class="brand__tagline">Business research, multi&#8209;agent</span>
+      </div>
+    </div>
+
+    <button class="btn btn--new" id="newBriefBtn" type="button">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      New research
+    </button>
+
+    <div class="panel">
+      <h2 class="panel__title">Agent pipeline</h2>
+      <ol class="pipeline" id="pipeline">
+        <li class="pipeline__step" data-node="clarity">
+          <span class="pipeline__dot"></span>
+          <div class="pipeline__body">
+            <span class="pipeline__label">Clarity check</span>
+            <span class="pipeline__meta">Confirms the target company</span>
+          </div>
+        </li>
+        <li class="pipeline__step" data-node="research">
+          <span class="pipeline__dot"></span>
+          <div class="pipeline__body">
+            <span class="pipeline__label">Research</span>
+            <span class="pipeline__meta">Gathers sources via Tavily</span>
+          </div>
+        </li>
+        <li class="pipeline__step" data-node="validator">
+          <span class="pipeline__dot"></span>
+          <div class="pipeline__body">
+            <span class="pipeline__label">Validation</span>
+            <span class="pipeline__meta">Checks coverage &amp; quality</span>
+          </div>
+        </li>
+        <li class="pipeline__step" data-node="synthesise">
+          <span class="pipeline__dot"></span>
+          <div class="pipeline__body">
+            <span class="pipeline__label">Synthesis</span>
+            <span class="pipeline__meta">Drafts the structured brief</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="panel panel--grow">
+      <h2 class="panel__title">Session</h2>
+      <div class="session-info">
+        <div class="session-row">
+          <span class="session-row__key">Company</span>
+          <span class="session-row__val" id="sessionCompany">—</span>
+        </div>
+        <div class="session-row">
+          <span class="session-row__key">Confidence</span>
+          <span class="session-row__val" id="sessionConfidence">—</span>
+        </div>
+        <div class="session-row">
+          <span class="session-row__key">Sources</span>
+          <span class="session-row__val" id="sessionSources">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar__footer">
+      <span class="status-dot" id="connDot"></span>
+      <div class="sidebar__footer-text">
+        <span id="connLabel">Connecting…</span>
+        <span class="sidebar__footer-sub" id="modelLabel">Groq</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ───────────────────────── Main ───────────────────────── -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar__title" id="topbarTitle">New research</div>
+      <div class="topbar__badge" id="confidenceBadge" hidden></div>
+    </header>
+
+    <div class="thread" id="thread">
+      <div class="welcome" id="welcome">
+        <h1 class="welcome__headline">Ask about any company.<br>Get a sourced research brief.</h1>
+        <p class="welcome__sub">Four agents work in sequence — clarifying the request, searching the web, validating what they find, and writing up a structured brief with citations.</p>
+        <div class="chips">
+          <button class="chip" type="button" data-query="Give me a research brief on Tesla">Research Tesla</button>
+          <button class="chip" type="button" data-query="Tell me about HDFC Bank">Tell me about HDFC Bank</button>
+          <button class="chip" type="button" data-query="What does Anthropic do and who leads it?">Anthropic — overview &amp; leadership</button>
+          <button class="chip" type="button" data-query="Research Shopify and its main competitors">Shopify vs. competitors</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="composer" id="composer">
+      <textarea
+        id="composerInput"
+        class="composer__input"
+        placeholder="Ask about a company — e.g. “Research Tesla”"
+        rows="1"
+        autocomplete="off"
+      ></textarea>
+      <button class="composer__send" id="sendBtn" type="submit" aria-label="Send">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M17.5 2.5 9 11M17.5 2.5 12.5 17.5 9 11M17.5 2.5 2.5 7.5 9 11" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <p class="composer__hint" id="composerHint">Connecting to the research service…</p>
+
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

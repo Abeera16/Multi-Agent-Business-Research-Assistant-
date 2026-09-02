@@ -5,13 +5,12 @@ All API keys, model names, and tuneable constants live here so they can be
 changed in one place without touching agent logic.
 
 MODEL COSTS (approximate per full research query):
-  gpt-4o-mini   ~$0.002  ← DEFAULT — free-tier friendly, recommended
-  gpt-3.5-turbo ~$0.003  ← also cheap, slightly older
-  gpt-4o        ~$0.05   ← best quality, costs more
+    llama-3.1-8b-instant   very low cost  ← DEFAULT — fast and efficient
+    llama-3.1-70b-versatile higher quality ← still inexpensive on Groq
 
-Both OpenAI and Tavily offer FREE tiers:
-  OpenAI  → https://platform.openai.com/api-keys  (free $5 credit on signup)
-  Tavily  → https://app.tavily.com                 (1000 free searches/month)
+Groq and Tavily offer FREE tiers:
+    Groq   → https://console.groq.com/keys
+    Tavily → https://app.tavily.com                 (1000 free searches/month)
 """
 
 import os
@@ -23,10 +22,13 @@ load_dotenv()
 
 
 # ---------------------------------------------------------------------------
-# LLM settings — gpt-4o-mini is the cheapest OpenAI model, free-tier safe
+# LLM settings — Groq's hosted models are fast and free-tier friendly
 # ---------------------------------------------------------------------------
-OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
-LLM_MODEL: str = os.getenv("LLM_MODEL", "gpt-4o-mini")   # cheapest, works great
+GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
+# llama-3.1-8b-instant was decommissioned by Groq — openai/gpt-oss-20b is
+# Groq's recommended replacement, so it's now the default when LLM_MODEL
+# isn't set in .env.
+LLM_MODEL: str = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
 LLM_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.2"))
 
 # ---------------------------------------------------------------------------
@@ -59,9 +61,9 @@ def validate_keys() -> None:
     """
     missing = []
 
-    if not OPENAI_API_KEY or OPENAI_API_KEY == "your-openai-api-key-here":
+    if not GROQ_API_KEY or GROQ_API_KEY == "your-groq-api-key-here":
         missing.append(
-            "  OPENAI_API_KEY  → get free key at: https://platform.openai.com/api-keys"
+            "  GROQ_API_KEY  → get free key at: https://console.groq.com/keys"
         )
 
     if not TAVILY_API_KEY or TAVILY_API_KEY == "your-tavily-api-key-here":

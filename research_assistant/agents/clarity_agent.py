@@ -17,6 +17,7 @@ Multi-turn awareness:
 """
 
 import json
+from typing import Optional
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from state import ResearchState, ConversationTurn

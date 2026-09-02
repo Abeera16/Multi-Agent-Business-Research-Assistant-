@@ -1,0 +1,78 @@
+# ── Environment & secrets ─────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ── Python ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Testing / linting / type-checking caches ─────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# ── LangGraph / LangChain runtime artifacts ───────────────────────────
+.langgraph_api/
+*.checkpoint
+*.sqlite
+*.sqlite3
+.langsmith/
+
+# ── Logs ───────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Web UI (api/server.py + static/) ─────────────────────────────────
+# No build step for the frontend today, but ignore common tooling
+# output in case that changes later.
+node_modules/
+dist/
+.parcel-cache/
+
+# ── Editors / IDEs ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS files ───────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Jupyter (if you explore agent outputs in notebooks) ──────────────
+.ipynb_checkpoints/
